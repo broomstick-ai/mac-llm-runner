@@ -1,0 +1,6 @@
+{
+  "name": "mlr",
+  "version": "0.1.0",
+  "description": "Run and benchmark local language models on this Mac through any engine. Needs the mlr command (see the README).",
+  "author": { "name": "broomstick-ai" }
+}

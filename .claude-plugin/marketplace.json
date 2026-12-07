@@ -1,0 +1,8 @@
+{
+  "name": "mlr",
+  "owner": { "name": "broomstick-ai" },
+  "description": "mac-llm-runner: run and benchmark local language models on a Mac through any engine.",
+  "plugins": [
+    { "name": "mlr", "source": "./plugin", "description": "Run and benchmark local language models on this Mac through any engine." }
+  ]
+}
