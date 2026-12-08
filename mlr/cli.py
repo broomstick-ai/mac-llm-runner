@@ -186,7 +186,7 @@ def cmd_config(a):
         if k == "aliases":
             for n, target in v.items():
                 print(f"alias.{n:<18} {target}")
-        else:
+        elif k not in config.HIDDEN:
             print(f"{k:<24} {'on' if v is True else 'off' if v is False else v}")
 
 

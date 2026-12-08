@@ -33,9 +33,11 @@ def _pip_engine(name, package, python="3.12"):
 
 
 def _release_asset(repo, wanted):
-    """Download-URL of the newest release asset whose name contains every word in `wanted`."""
-    with urllib.request.urlopen(f"https://api.github.com/repos/{repo}/releases?per_page=5", timeout=30) as r:
+    """Download-URL of the newest stable release asset whose name contains every word in `wanted`."""
+    with urllib.request.urlopen(f"https://api.github.com/repos/{repo}/releases?per_page=15", timeout=30) as r:
         for rel in json.load(r):
+            if rel.get("prerelease") or rel.get("draft"):
+                continue   # stable releases only
             for a in rel["assets"]:
                 if all(w in a["name"] for w in wanted) and a["name"].endswith((".tar.gz", ".tgz", ".whl")):
                     return a["browser_download_url"], a["name"], rel["tag_name"]

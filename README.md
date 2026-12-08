@@ -91,7 +91,6 @@ For GGUF repos, which hold many files, name the one you want: `mlr pull unsloth/
 | `auto_delete` | off | delete the least recently used model when the disk limit is hit |
 | `idle_minutes` | 10 | quiet time before automatic work starts |
 | `share_results` | off | file each benchmark result as an issue on this repo |
-| `show_uncensored` | off | include uncensored and abliterated builds in `mlr search` |
 
 ## Benchmarking by itself
 
@@ -108,6 +107,8 @@ Speeds differ a lot between Macs, so shared numbers are useful to everyone. If y
 ## What we measured
 
 One Mac Studio (M5 Max, 128 GB), `mlx-lm`, 4-bit models, new tokens per second:
+
+(The [full results page](https://claude.ai/artifact/BsMt6QLHXwGb22qAfZ6crC) has all 17 models, with coding and JSON scores.)
 
 | Model | Alone | Best batch | at streams | Memory at best |
 |---|---|---|---|---|

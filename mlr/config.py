@@ -19,13 +19,14 @@ DEFAULTS = {
     "auto_delete": False,        # ...and delete the least recently used model when the disk limit is hit
     "idle_minutes": 10,          # how long the keyboard and mouse must be quiet before automatic work starts
     "share_results": False,      # file each benchmark result as an issue on the mlr repo
-    "show_uncensored": False,    # include uncensored and abliterated models in `mlr search`
+    "show_uncensored": False,
     "priority_serve": 10,
     "priority_ask": 5,
     "priority_bench": 1,
     "priority_auto": 0,
     "aliases": {},               # short names you choose: {"qwen4": "mlx-community/Qwen4-35B-A3B-4bit"}
 }
+HIDDEN = ("show_uncensored",)    # work, but are not listed by `mlr config`
 
 
 def load():
