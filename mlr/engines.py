@@ -69,6 +69,10 @@ def _install_mlx_lm():
     _pip_engine("mlx-lm", "mlx-lm")
 
 
+def _install_mlx_vlm():
+    _pip_engine("mlx-vlm", "mlx-vlm")
+
+
 def _install_vllm_mlx():
     _pip_engine("vllm-mlx", "vllm-mlx", python="3.13")
 
@@ -95,6 +99,10 @@ def _install_llama_cpp():
 def _launch_mlx_lm(model, port, streams):
     return ([str(_dir("mlx-lm") / "venv/bin/python"), "-m", "mlx_lm", "server", "--model", model, "--port", str(port),
              "--decode-concurrency", str(streams), "--prompt-concurrency", str(streams), "--log-level", "WARNING"], model, NOTHINK)
+
+
+def _launch_mlx_vlm(model, port, streams):
+    return ([str(_dir("mlx-vlm") / "venv/bin/python"), "-m", "mlx_vlm.server", "--model", model, "--host", "127.0.0.1", "--port", str(port)], model, NOTHINK)
 
 
 def _launch_vllm_mlx(model, port, streams):
@@ -128,6 +136,8 @@ def _launch_llama_cpp(model, port, streams):
 ENGINES = {
     "mlx-lm": {"about": "Apple's reference MLX server. Best batching in our tests.", "format": "mlx",
                "install": _install_mlx_lm, "launch": _launch_mlx_lm},
+    "mlx-vlm": {"about": "For models that read pictures as well as text.", "format": "mlx",
+                "install": _install_mlx_vlm, "launch": _launch_mlx_vlm},
     "omlx": {"about": "oMLX: MLX with its own native kernels. Fastest single stream on some models.", "format": "mlx",
              "install": _install_omlx, "launch": _launch_omlx},
     "vllm-mlx": {"about": "vLLM-style continuous batching on MLX.", "format": "mlx",

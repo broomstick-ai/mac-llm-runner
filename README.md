@@ -39,6 +39,7 @@ Point any OpenAI-compatible program at that address. Or, in Claude Code, say:
 | Engine | What it is |
 |---|---|
 | `mlx-lm` | Apple's reference MLX server. The default. Best at batching in our tests. |
+| `mlx-vlm` | For models that read pictures as well as text. |
 | `omlx` | MLX with its own native kernels. Fastest single stream on some models. |
 | `vllm-mlx` | vLLM-style continuous batching on MLX. |
 | `mlx-serve` | A native server with no Python. Fast alone, weak past about 16 streams. |
